@@ -1,0 +1,8 @@
+{
+  "name": "Zamconnect",
+  "description": "An exciting Zambian endless runner along Lusaka railway tracks, dodging Zambia Railways trains and barriers, collecting Kwacha \u0026 copper coins.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

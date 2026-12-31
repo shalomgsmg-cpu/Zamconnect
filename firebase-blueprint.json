@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "User": {
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 150 },
+        "dob": { "type": "string", "maxLength": 30 },
+        "location": { "type": "string", "maxLength": 100 },
+        "avatar": { "type": "string", "maxLength": 5000 },
+        "profilePic": { "type": "string", "maxLength": 5000 },
+        "coverPhoto": { "type": "string", "maxLength": 5000 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "friendsCount": { "type": "number" }
+      }
+    },
+    "Post": {
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "profilePic": { "type": "string", "maxLength": 5000 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "authorLocation": { "type": "string", "maxLength": 100 },
+        "authorAvatar": { "type": "string", "maxLength": 5000 },
+        "time": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "number" },
+        "text": { "type": "string", "maxLength": 2000 },
+        "image": { "type": "string", "maxLength": 5000 },
+        "photoUrl": { "type": "string", "maxLength": 5000 },
+        "imageUrl": { "type": "string", "maxLength": 5000 },
+        "videoUrl": { "type": "string", "maxLength": 5000 },
+        "likes": { "type": "number" },
+        "likedBy": { "type": "array" },
+        "isLikedByMe": { "type": "boolean" },
+        "shares": { "type": "number" },
+        "comments": { "type": "array" }
+      }
+    },
+    "Comment": {
+      "properties": {
+        "id": { "type": "string" },
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "authorAvatar": { "type": "string", "maxLength": 5000 },
+        "text": { "type": "string", "maxLength": 500 },
+        "time": { "type": "string", "maxLength": 64 }
+      }
+    },
+    "Story": {
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string", "maxLength": 100 },
+        "userAvatar": { "type": "string", "maxLength": 5000 },
+        "storyImage": { "type": "string", "maxLength": 5000 },
+        "imageUrl": { "type": "string", "maxLength": 5000 },
+        "videoUrl": { "type": "string", "maxLength": 5000 },
+        "createdAt": { "type": "number" },
+        "expiresAt": { "type": "number" },
+        "viewCount": { "type": "number" }
+      }
+    },
+    "Video": {
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string", "maxLength": 100 },
+        "name": { "type": "string", "maxLength": 100 },
+        "profilePic": { "type": "string", "maxLength": 5000 },
+        "title": { "type": "string", "maxLength": 300 },
+        "videoUrl": { "type": "string", "maxLength": 5000 },
+        "time": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "number" },
+        "likes": { "type": "number" },
+        "likedBy": { "type": "array" }
+      }
+    },
+    "Notification": {
+      "properties": {
+        "id": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "userName": { "type": "string", "maxLength": 100 },
+        "userAvatar": { "type": "string", "maxLength": 5000 },
+        "actionText": { "type": "string", "maxLength": 500 },
+        "time": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "number" },
+        "isRead": { "type": "boolean" }
+      }
+    },
+    "Message": {
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "text": { "type": "string", "maxLength": 4000 },
+        "time": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "number" },
+        "seen": { "type": "boolean" }
+      }
+    }
+  },
+  "firestore": {
+    "paths": {
+      "users/{userId}": { "entity": "User" },
+      "posts/{postId}": { "entity": "Post" },
+      "posts/{postId}/comments/{commentId}": { "entity": "Comment" },
+      "stories/{storyId}": { "entity": "Story" },
+      "videos/{videoId}": { "entity": "Video" },
+      "notifications/{notificationId}": { "entity": "Notification" },
+      "messages/{messageId}": { "entity": "Message" }
+    }
+  }
+}
